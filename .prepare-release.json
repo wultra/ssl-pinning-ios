@@ -3,16 +3,9 @@
   "_info": "It defines files that contains version number that should be updated during the release preparation.",
   "library": {
     "name": "ssl-pinning-ios",
-    "type": "ios-oss",
-    "podspec": "WultraSSLPinning.podspec"
+    "type": "ios-oss"
   },
   "files": [
-    {
-      "description": "Cocoapods definition file.",
-      "path": "WultraSSLPinning.podspec",
-      "type": "version_replace",
-      "match": "\n  s.version = '%VERSION%'\n"
-    },
     {
       "description": "Framework Info.plist bundle version.",
       "path": "Sources/Info.plist",

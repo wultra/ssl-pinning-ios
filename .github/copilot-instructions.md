@@ -74,7 +74,7 @@ Tests provide mock implementations (`TestingCryptoProvider`, `TestingSecureDataS
 
 ## Key Conventions
 
-- **Distribution**: Swift Package Manager (primary), CocoaPods (single `Lib` subspec).
+- **Distribution**: Swift Package Manager only (CocoaPods support was removed).
 - **Thread safety**: `CertStore` uses a `DispatchSemaphore` for thread-safe access to cached data. All mutations go through `updateCachedData(updateClosure:)`.
 - **Internal testing init**: `CertStore` has an `internal` initializer that accepts all dependencies directly (including `RemoteDataProvider`), used exclusively by tests.
 - **Debug logging**: Controlled via `WultraDebug.verboseLevel` — keep it configurable but default to minimal output.

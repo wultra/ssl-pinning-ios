@@ -128,9 +128,7 @@
 		AA0000012600000000000004 /* CertStoreTests_DomainsConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CertStoreTests_DomainsConfig.swift; sourceTree = "<group>"; };
 		BFCB8151213D917600615ADA /* WultraSSLPinning.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = WultraSSLPinning.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFCB8163213D931200615ADA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		BFCB8164213D931200615ADA /* WultraSSLPinning.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = WultraSSLPinning.podspec; sourceTree = "<group>"; };
 		BFCB8165213D94CE00615ADA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		BFCB8166213D94CF00615ADA /* WultraSSLPinning.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = WultraSSLPinning.podspec; sourceTree = "<group>"; };
 		BFCB816E213D96F300615ADA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Sources/Info.plist; sourceTree = "<group>"; };
 		BFCB816F213D96F300615ADA /* WultraSSLPinning.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = WultraSSLPinning.h; path = Sources/WultraSSLPinning.h; sourceTree = "<group>"; };
 		BFCB8176213D9F8400615ADA /* CryptoProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CryptoProvider.swift; sourceTree = "<group>"; };
@@ -285,7 +283,6 @@
 				BFCB8162213D92D600615ADA /* Deploy */,
 				BF2FB90029C31BFF000F2E2C /* Package.swift */,
 				BFCB816F213D96F300615ADA /* WultraSSLPinning.h */,
-				BFCB8166213D94CF00615ADA /* WultraSSLPinning.podspec */,
 				BFCB816E213D96F300615ADA /* Info.plist */,
 				BFCB8165213D94CE00615ADA /* README.md */,
 			);
@@ -296,7 +293,6 @@
 			isa = PBXGroup;
 			children = (
 				BFCB8163213D931200615ADA /* Info.plist */,
-				BFCB8164213D931200615ADA /* WultraSSLPinning.podspec */,
 			);
 			path = Deploy;
 			sourceTree = "<group>";
