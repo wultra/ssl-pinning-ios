@@ -13,6 +13,12 @@
       "path": "Sources/WultraSSLPinning/Lib/WSPConstants.swift",
       "type": "version_replace",
       "match": "sdkVersionName = \"%VERSION%\""
+    },
+    {
+      "description": "Framework Info.plist bundle version.",
+      "path": "Sources/Info.plist",
+      "type": "version_replace",
+      "match": "\n\t<string>%VERSION%</string>\n"
     }
   ],
   "scripts": [ ]
