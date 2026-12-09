@@ -15,6 +15,7 @@
 //
 
 import Foundation
+import UIKit
 
 /// The `RestAPI` class implements downloading list of certificates
 /// from a remote server. The class is used internally in the CertStore.
@@ -37,6 +38,23 @@ internal class RestAPI: NSObject, URLSessionDelegate, RemoteDataProvider {
         self.delegateQueue.underlyingQueue = dispatchQueue
     }
     
+    /// User-Agent header, e.g. `WultraSSLPinning/1.9.0 (en) com.company.app/1.0.0 (Apple; iOS/17.0; iPhone14,5)`
+    static let userAgent: String = {
+        let product = "WultraSSLPinning"
+        let sdkVer = WSPConstants.sdkVersionName
+        let info = Bundle.main.infoDictionary
+        let appVer = info?["CFBundleShortVersionString"] as? String ?? ""
+        let appId = Bundle.main.bundleIdentifier ?? "??"
+        let lang = Locale.preferredLanguages.first ?? "??"
+        let device = UIDevice.current
+        var sysInfo = utsname()
+        uname(&sysInfo)
+        let model = withUnsafePointer(to: &sysInfo.machine) {
+            $0.withMemoryRebound(to: CChar.self, capacity: Int(_SYS_NAMELEN)) { String(cString: $0) }
+        }
+        return "\(product)/\(sdkVer) (\(lang)) \(appId)/\(appVer) (Apple; \(device.systemName)/\(device.systemVersion); \(model))"
+    }()
+    
     enum NetworkError: Error {
         // Error returned in case of neither data nor error were provided.
         case noDataProvided
@@ -55,6 +73,9 @@ internal class RestAPI: NSObject, URLSessionDelegate, RemoteDataProvider {
             urlRequest.addValue("application/json", forHTTPHeaderField: "Accept")
             request.requestHeaders.forEach { key, value in
                 urlRequest.addValue(value, forHTTPHeaderField: key)
+            }
+            if urlRequest.value(forHTTPHeaderField: "User-Agent") == nil {
+                urlRequest.setValue(RestAPI.userAgent, forHTTPHeaderField: "User-Agent")
             }
             urlRequest.httpMethod = "GET"
             

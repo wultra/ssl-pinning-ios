@@ -1,4 +1,0 @@
-DEPLOY_MODE="script"
-DEPLOY_COMMANDS="prepare push"
-DEPLOY_SCRIPT_DEPLOY="true"
-DEPLOY_VERSIONING_FILES=( "Deploy/Info.plist,Sources/Info.plist" "Deploy/WSPConstants.swift,Sources/WultraSSLPinning/Lib/WSPConstants.swift" )
