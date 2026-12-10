@@ -8,7 +8,6 @@
 - [Installation](#installation)
     - [Requirements](#requirements)
     - [Swift PM](#swift-package-manager)
-    - [CocoaPods](#cocoapods)
 - [Usage](#usage)
     - [Configuration](#configuration)
     - [Update fingerprints](#update-fingerprints)
@@ -60,22 +59,7 @@ dependencies: [
 ]
 ```
 
-### CocoaPods
-
-[CocoaPods](https://cocoapods.org) is a dependency manager for Cocoa projects. You can install it with the following command:
-
-```bash
-$ gem install cocoapods
-```
-
-To integrate the framework into your Xcode project using CocoaPods, specify it in your `Podfile`:
-
-```ruby
-platform :ios, '13.0'
-target '<Your Target App>' do
-  pod 'WultraSSLPinning'
-end
-```
+> CocoaPods integration is no longer available due to the fact that the project is in maintenance mode. Please migrate to Swift Package Manager.
 
 ---
 

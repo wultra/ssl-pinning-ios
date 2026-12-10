@@ -1,17 +1,18 @@
 {
   "_purpose": "This file is used as a definition file for the prepare-release script.",
   "_info": "It defines files that contains version number that should be updated during the release preparation.",
+  "scriptVersion": 2,
   "library": {
     "name": "ssl-pinning-ios",
     "type": "ios-oss",
-    "podspec": "WultraSSLPinning.podspec"
+    "versionFile": "Sources/WultraSSLPinning/Lib/WSPConstants.swift"
   },
   "files": [
     {
-      "description": "Cocoapods definition file.",
-      "path": "WultraSSLPinning.podspec",
+      "description": "Library version constant.",
+      "path": "Sources/WultraSSLPinning/Lib/WSPConstants.swift",
       "type": "version_replace",
-      "match": "\n  s.version = '%VERSION%'\n"
+      "match": "sdkVersionName = \"%VERSION%\""
     },
     {
       "description": "Framework Info.plist bundle version.",
