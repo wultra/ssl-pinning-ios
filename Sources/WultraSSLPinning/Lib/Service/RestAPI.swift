@@ -15,7 +15,6 @@
 //
 
 import Foundation
-import UIKit
 
 /// The `RestAPI` class implements downloading list of certificates
 /// from a remote server. The class is used internally in the CertStore.
@@ -46,13 +45,20 @@ internal class RestAPI: NSObject, URLSessionDelegate, RemoteDataProvider {
         let appVer = info?["CFBundleShortVersionString"] as? String ?? ""
         let appId = Bundle.main.bundleIdentifier ?? "??"
         let lang = Locale.preferredLanguages.first ?? "??"
-        let device = UIDevice.current
+        // UIDevice is main-actor isolated, so use thread-safe Foundation APIs instead.
+        #if os(tvOS)
+        let systemName = "tvOS"
+        #else
+        let systemName = "iOS"
+        #endif
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        let systemVersion = "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)"
         var sysInfo = utsname()
         uname(&sysInfo)
         let model = withUnsafePointer(to: &sysInfo.machine) {
             $0.withMemoryRebound(to: CChar.self, capacity: Int(_SYS_NAMELEN)) { String(cString: $0) }
         }
-        return "\(product)/\(sdkVer) (\(lang)) \(appId)/\(appVer) (Apple; \(device.systemName)/\(device.systemVersion); \(model))"
+        return "\(product)/\(sdkVer) (\(lang)) \(appId)/\(appVer) (Apple; \(systemName)/\(systemVersion); \(model))"
     }()
     
     enum NetworkError: Error {
